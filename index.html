@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Post-Conversion Onboarding Series — Review</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #f4f4f5;
+    color: #1a1a2e;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .page {
+    max-width: 980px;
+    margin: 40px auto;
+    background: white;
+    border-radius: 12px;
+    padding: 52px 60px;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+    page-break-after: always;
+  }
+
+  /* Cover */
+  .cover {
+    background: #1a1a2e;
+    color: white;
+    min-height: 340px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .cover .label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: #a78bfa;
+    margin-bottom: 16px;
+  }
+  .cover h1 {
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.25;
+    margin-bottom: 14px;
+  }
+  .cover .subtitle {
+    color: #c4b5fd;
+    font-size: 15px;
+  }
+  .cover .meta {
+    margin-top: 36px;
+    font-size: 12px;
+    color: #7c7c9a;
+  }
+
+  /* Section headers */
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: #7c3aed;
+    margin-bottom: 10px;
+  }
+  h2 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #1a1a2e;
+  }
+  .intro-text {
+    color: #4b5563;
+    font-size: 14px;
+    margin-bottom: 28px;
+    max-width: 660px;
+  }
+
+  /* Context box */
+  .context-box {
+    background: #f5f3ff;
+    border-left: 4px solid #7c3aed;
+    border-radius: 0 8px 8px 0;
+    padding: 16px 20px;
+    font-size: 13.5px;
+    color: #374151;
+    margin-bottom: 28px;
+  }
+  .context-box strong { color: #1a1a2e; }
+
+  /* Channel stat blocks */
+  .channel-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .channel-block {
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .channel-block-header {
+    padding: 10px 16px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .channel-block-header.email  { background: #ede9fe; color: #5b21b6; }
+  .channel-block-header.inapp  { background: #e0f2fe; color: #0369a1; }
+  .channel-block-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+  }
+  .ch-stat {
+    padding: 16px 14px;
+    border-right: 1px solid #f3f4f6;
+    border-top: 1px solid #f3f4f6;
+  }
+  .ch-stat:last-child { border-right: none; }
+  .ch-stat .num {
+    font-size: 22px;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin-bottom: 3px;
+  }
+  .ch-stat .num.green { color: #059669; }
+  .ch-stat .lbl {
+    font-size: 11px;
+    font-weight: 600;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  .ch-stat .note {
+    font-size: 11px;
+    color: #9ca3af;
+    margin-top: 2px;
+  }
+
+  /* Table */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    margin-top: 8px;
+  }
+  thead th {
+    text-align: left;
+    padding: 10px 12px;
+    background: #1a1a2e;
+    color: #d1d5db;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  thead th:first-child { border-radius: 8px 0 0 0; }
+  thead th:last-child  { border-radius: 0 8px 0 0; }
+
+  tr.day-header td {
+    background: #f3f4f6;
+    color: #374151;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 7px 12px;
+    border-top: 2px solid #e5e7eb;
+  }
+  tr.day-header td .day-pill {
+    display: inline-block;
+    background: #1a1a2e;
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-right: 8px;
+    letter-spacing: 0.3px;
+  }
+  tr.day-header td .day-desc {
+    color: #6b7280;
+    font-weight: 500;
+  }
+
+  tbody tr { border-bottom: 1px solid #f3f4f6; }
+  tbody tr:not(.day-header):hover { background: #fafafa; }
+  tbody td { padding: 10px 12px; color: #374151; vertical-align: middle; }
+  tbody td.msg-name { font-weight: 500; color: #1a1a2e; }
+  tbody td.num { font-variant-numeric: tabular-nums; }
+
+  .type-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 4px;
+    letter-spacing: 0.2px;
+    white-space: nowrap;
+  }
+  .type-email { background: #ede9fe; color: #5b21b6; }
+  .type-inapp { background: #e0f2fe; color: #0369a1; }
+
+  .tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 999px;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+  }
+  .tag-up   { background: #d1fae5; color: #065f46; }
+  .tag-down { background: #fee2e2; color: #991b1b; }
+  .tag-live { background: #dcfce7; color: #166534; }
+
+  /* Findings */
+  .findings-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 8px;
+  }
+  .finding-card {
+    border-radius: 10px;
+    padding: 20px;
+    font-size: 13.5px;
+  }
+  .finding-card.positive {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+  }
+  .finding-card.negative {
+    background: #fff7ed;
+    border: 1px solid #fed7aa;
+  }
+  .finding-card .finding-title {
+    font-weight: 700;
+    font-size: 13px;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .finding-card.positive .finding-title { color: #065f46; }
+  .finding-card.negative .finding-title { color: #9a3412; }
+  .finding-card p { color: #374151; line-height: 1.55; }
+  .finding-card .mc {
+    display: inline-block;
+    font-weight: 700;
+    font-size: 12px;
+    background: rgba(0,0,0,0.06);
+    border-radius: 4px;
+    padding: 1px 6px;
+    margin: 0 1px;
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    color: #9ca3af;
+    font-size: 12px;
+    padding: 20px 0 8px;
+  }
+
+  @media print {
+    body { background: white; }
+    .page { box-shadow: none; margin: 0; border-radius: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="page cover">
+  <div class="label">CLM · Onboarding</div>
+  <h1>Post-Conversion Onboarding Series<br>Performance Review</h1>
+  <div class="subtitle">How are new customers engaging across email and in-app?</div>
+  <div class="meta">Series 357602 &nbsp;·&nbsp; Aug 2024 – Mar 2026 &nbsp;·&nbsp; Prepared by CLM</div>
+</div>
+
+<!-- CONTEXT + STATS -->
+<div class="page">
+  <div class="section-label">Background</div>
+  <h2>What is this series?</h2>
+  <p class="intro-text">For anyone unfamiliar — here's the quick context before diving into the numbers.</p>
+
+  <div class="context-box">
+    <strong>When a customer converts from trial to a paid Intercom plan</strong>, they automatically enter this series. Its job is to guide them through setup — knowledge base, integrations, connecting their email channel, and getting Fin AI Agent running — over the first ~60 days post-conversion.<br><br>
+    Each step in the journey has both an <strong>email</strong> (sent to the inbox) and an <strong>in-app message</strong> (shown inside the Intercom product). This review covers both channels.
+  </div>
+
+  <div class="channel-stats">
+
+    <div class="channel-block">
+      <div class="channel-block-header email">Email channel</div>
+      <div class="channel-block-stats">
+        <div class="ch-stat">
+          <div class="num">20,230</div>
+          <div class="lbl">Sent</div>
+          <div class="note">All email steps</div>
+        </div>
+        <div class="ch-stat">
+          <div class="num green">51.4%</div>
+          <div class="lbl">Open rate</div>
+          <div class="note">Benchmark ~35–40%</div>
+        </div>
+        <div class="ch-stat">
+          <div class="num green">4.6%</div>
+          <div class="lbl">Click rate</div>
+          <div class="note">932 unique clicks</div>
+        </div>
+        <div class="ch-stat">
+          <div class="num green">147</div>
+          <div class="lbl">Goals met</div>
+          <div class="note">Actions completed</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="channel-block">
+      <div class="channel-block-header inapp">In-app channel</div>
+      <div class="channel-block-stats">
+        <div class="ch-stat">
+          <div class="num">~13,000</div>
+          <div class="lbl">Shown</div>
+          <div class="note">All in-app steps</div>
+        </div>
+        <div class="ch-stat">
+          <div class="num green">1.7%</div>
+          <div class="lbl">Avg click rate</div>
+          <div class="note">Posts + banners</div>
+        </div>
+        <div class="ch-stat">
+          <div class="num green">288</div>
+          <div class="lbl">Goals met</div>
+          <div class="note">Actions completed</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FULL MESSAGE TABLE -->
+<div class="page">
+  <div class="section-label">Full Series Breakdown</div>
+  <h2>Every message, every channel</h2>
+  <p class="intro-text">"Goals" = customers who completed the intended action. Emails show CTR (clicks ÷ sent) and CTOR (clicks ÷ opens). In-app posts show open rate + CTR. Banners show CTR only.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:32%">Message</th>
+        <th>Type</th>
+        <th>Sent</th>
+        <th>Open rate</th>
+        <th>CTR</th>
+        <th>CTOR</th>
+        <th>Goals</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+
+      <!-- DAY 1 -->
+      <tr class="day-header"><td colspan="8"><span class="day-pill">Day 1</span><span class="day-desc">Entry</span></td></tr>
+      <tr>
+        <td class="msg-name">Post-conversion welcome</td>
+        <td><span class="type-badge type-email">Email</span></td>
+        <td class="num">5,727</td>
+        <td>58.1%</td><td>5.5%</td><td>9.4%</td><td>—</td><td></td>
+      </tr>
+      <tr>
+        <td class="msg-name">Setup checklist</td>
+        <td><span class="type-badge type-inapp">In-app</span></td>
+        <td class="num">5,112</td>
+        <td>—</td><td>—</td><td>—</td><td>—</td><td></td>
+      </tr>
+
+      <!-- DAY 7 -->
+      <tr class="day-header"><td colspan="8"><span class="day-pill">Day 7</span><span class="day-desc">Knowledge base</span></td></tr>
+      <tr>
+        <td class="msg-name">Articles overview</td>
+        <td><span class="type-badge type-email">Email</span></td>
+        <td class="num">1,426</td>
+        <td>48.3%</td><td>2.9%</td><td>6.0%</td>
+        <td><strong>46</strong></td><td><span class="tag tag-up">Top email goal driver</span></td>
+      </tr>
+      <tr>
+        <td class="msg-name">Articles overview</td>
+        <td><span class="type-badge type-inapp">In-app</span></td>
+        <td class="num">1,436</td>
+        <td>37.8%</td><td>1.2%</td><td>—</td>
+        <td><strong>42</strong></td><td></td>
+      </tr>
+
+      <!-- DAY 12 -->
+      <tr class="day-header"><td colspan="8"><span class="day-pill">Day 12</span><span class="day-desc">Fin AI Agent</span></td></tr>
+      <tr>
+        <td class="msg-name">Explore Fin AI Agent</td>
+        <td><span class="type-badge type-email">Email</span></td>
+        <td class="num">520</td>
+        <td>45.0%</td><td><strong>0.6%</strong></td><td>1.3%</td>
+        <td>4</td><td><span class="tag tag-down">Lowest CTR</span></td>
+      </tr>
+      <tr>
+        <td class="msg-name">Explore Fin AI Agent</td>
+        <td><span class="type-badge type-inapp">In-app</span></td>
+        <td class="num">509</td>
+        <td>40.3%</td><td>2.0%</td><td>—</td>
+        <td>12</td><td></td>
+      </tr>
+
+      <!-- DAY 15 -->
+      <tr class="day-header"><td colspan="8"><span class="day-pill">Day 15</span><span class="day-desc">Integrations</span></td></tr>
+      <tr>
+        <td class="msg-name">Install integrations</td>
+        <td><span class="type-badge type-email">Email</span></td>
+        <td class="num">1,455</td>
+        <td>48.0%</td><td>3.2%</td><td>6.7%</td>
+        <td><strong>30</strong></td><td></td>
+      </tr>
+      <tr>
+        <td class="msg-name">Install integrations</td>
+        <td><span class="type-badge type-inapp">In-app</span></td>
+        <td class="num">1,176</td>
+        <td>36.9%</td><td>1.5%</td><td>—</td>
+        <td><strong>46</strong></td><td><span class="tag tag-up">Top in-app goal driver</span></td>
+      </tr>
+
+      <!-- DAY 21 -->
+      <tr class="day-header"><td colspan="8"><span class="day-pill">Day 21</span><span class="day-desc">Connect email channel</span></td></tr>
+      <tr>
+        <td class="msg-name">New Connect Email</td>
+        <td><span class="type-badge type-email">Email</span></td>
+        <td class="num">1,023</td>
+        <td>47.6%</td><td>2.7%</td><td>5.7%</td>
+        <td>14</td><td></td>
+      </tr>
+      <tr>
+        <td class="msg-name">New Connect Email</td>
+        <td><span class="type-badge type-inapp">In-app</span></td>
+        <td class="num">698</td>
+        <td>39.1%</td><td>5.2%</td><td>—</td>
+        <td>32</td><td></td>
+      </tr>
+      <tr>
+        <td class="msg-name">Email forwarding</td>
+        <td><span class="type-badge type-email">Email</span></td>
+        <td class="num">577</td>
+        <td>49.6%</td><td>0.9%</td><td>1.7%</td>
+        <td>13</td><td></td>
+      </tr>
+      <tr>
+        <td class="msg-name">Email forwarding</td>
+        <td><span class="type-badge type-inapp">In-app</span></td>
+        <td class="num">326</td>
+        <td>40.2%</td><td>1.5%</td><td>—</td>
+        <td>21</td><td></td>
+      </tr>
+
+      <!-- EVENT-TRIGGERED -->
+      <tr class="day-header"><td colspan="8"><span class="day-pill">Event-triggered</span><span class="day-desc">Messenger &amp; team setup</span></td></tr>
+      <tr>
+        <td class="msg-name">Install Messenger</td>
+        <td><span class="type-badge type-inapp">In-app</span></td>
+        <td class="num">244</td>
+        <td>—</td><td>2.5%</td><td>—</td>
+        <td><strong>47</strong></td><td><span class="tag tag-up">19% goal rate</span></td>
+      </tr>
+      <tr>
+        <td class="msg-name">Invite teammates</td>
+        <td><span class="type-badge type-inapp">In-app</span></td>
+        <td class="num">907</td>
+        <td>—</td><td>1.4%</td><td>—</td>
+        <td>21</td><td></td>
+      </tr>
+      <tr>
+        <td class="msg-name">Secure Messenger with IdV</td>
+        <td><span class="type-badge type-inapp">In-app</span></td>
+        <td class="num">157</td>
+        <td>—</td><td>2.6%</td><td>—</td>
+        <td>0</td><td></td>
+      </tr>
+
+      <!-- DAY 25 -->
+      <tr class="day-header"><td colspan="8"><span class="day-pill">Day 25</span><span class="day-desc">Fin + retrial nudge</span></td></tr>
+      <tr>
+        <td class="msg-name">Fin + retrial</td>
+        <td><span class="type-badge type-email">Email</span></td>
+        <td class="num">1,110</td>
+        <td>50.5%</td><td>4.9%</td><td>9.6%</td>
+        <td>14</td><td><span class="tag tag-live">14 Fin setups</span></td>
+      </tr>
+      <tr>
+        <td class="msg-name">Fin + retrial</td>
+        <td><span class="type-badge type-inapp">In-app</span></td>
+        <td class="num">1,301</td>
+        <td>34.1%</td><td>0.9%</td><td>—</td>
+        <td><strong>36</strong></td><td></td>
+      </tr>
+
+      <!-- DAY 30 -->
+      <tr class="day-header"><td colspan="8"><span class="day-pill">Day 30</span><span class="day-desc">30-day check-in</span></td></tr>
+      <tr>
+        <td class="msg-name">30-day email — higher usage</td>
+        <td><span class="type-badge type-email">Email</span></td>
+        <td class="num">3,691</td>
+        <td>52.5%</td><td><strong>6.1%</strong></td><td>11.6%</td>
+        <td>5</td><td><span class="tag tag-up">Highest CTR</span></td>
+      </tr>
+      <tr>
+        <td class="msg-name">30-day email — lower usage</td>
+        <td><span class="type-badge type-email">Email</span></td>
+        <td class="num">541</td>
+        <td>49.5%</td><td>6.3%</td><td>12.7%</td>
+        <td>2</td><td></td>
+      </tr>
+
+      <!-- DAY 35 -->
+      <tr class="day-header"><td colspan="8"><span class="day-pill">Day 35</span><span class="day-desc">Publish first article</span></td></tr>
+      <tr>
+        <td class="msg-name">Set article live</td>
+        <td><span class="type-badge type-email">Email</span></td>
+        <td class="num">358</td>
+        <td>50.6%</td><td>3.9%</td><td>7.7%</td>
+        <td>5</td><td></td>
+      </tr>
+      <tr>
+        <td class="msg-name">Set article live</td>
+        <td><span class="type-badge type-inapp">In-app</span></td>
+        <td class="num">505</td>
+        <td>38.0%</td><td>1.2%</td><td>—</td>
+        <td>14</td><td></td>
+      </tr>
+
+      <!-- DAY 42 -->
+      <tr class="day-header"><td colspan="8"><span class="day-pill">Day 42</span><span class="day-desc">AI features reminder</span></td></tr>
+      <tr>
+        <td class="msg-name">Reminder of AI features</td>
+        <td><span class="type-badge type-email">Email</span></td>
+        <td class="num">2,102</td>
+        <td>46.4%</td><td>4.4%</td><td>9.5%</td>
+        <td>0</td><td></td>
+      </tr>
+
+      <!-- DAY 49 -->
+      <tr class="day-header"><td colspan="8"><span class="day-pill">Day 49</span><span class="day-desc">Outbound messaging &amp; Workflows</span></td></tr>
+      <tr>
+        <td class="msg-name">Outbound intro</td>
+        <td><span class="type-badge type-email">Email</span></td>
+        <td class="num">1,045</td>
+        <td>44.4%</td><td>4.2%</td><td>9.5%</td>
+        <td>10</td><td></td>
+      </tr>
+      <tr>
+        <td class="msg-name">Outbound intro</td>
+        <td><span class="type-badge type-inapp">In-app</span></td>
+        <td class="num">605</td>
+        <td>34.4%</td><td>1.3%</td><td>—</td>
+        <td>15</td><td></td>
+      </tr>
+      <tr>
+        <td class="msg-name">Outbound intro (PSP purchased)</td>
+        <td><span class="type-badge type-email">Email</span></td>
+        <td class="num">28</td>
+        <td>39.3%</td><td>0%</td><td>0%</td>
+        <td>1</td><td></td>
+      </tr>
+      <tr>
+        <td class="msg-name">Outbound intro (PSP purchased)</td>
+        <td><span class="type-badge type-inapp">In-app</span></td>
+        <td class="num">12</td>
+        <td>41.7%</td><td>0%</td><td>—</td>
+        <td>2</td><td></td>
+      </tr>
+      <tr>
+        <td class="msg-name">Intro to Workflows</td>
+        <td><span class="type-badge type-email">Email</span></td>
+        <td class="num">179</td>
+        <td>44.7%</td><td>6.2%</td><td>13.8%</td>
+        <td>3</td><td></td>
+      </tr>
+
+    </tbody>
+  </table>
+</div>
+
+<!-- FINDINGS -->
+<div class="page">
+  <div class="section-label">Analysis</div>
+  <h2>What stands out</h2>
+  <p class="intro-text">Key observations from the data — both positive signals and areas that need attention.</p>
+
+  <div class="findings-grid">
+    <div class="finding-card positive">
+      <div class="finding-title">✅ Knowledge base and integrations drive the most conversions</div>
+      <p>Days 7 and 15 are the strongest goal-drivers in the series. Email 1 (articles) generated <span class="mc">46 goals</span>, In-app 1 generated <span class="mc">42</span>, and In-app 3 (integrations) matched with <span class="mc">46 goals</span>. Customers who act on these steps are following through.</p>
+    </div>
+    <div class="finding-card positive">
+      <div class="finding-title">✅ In-app messages consistently outperform email on goal conversion</div>
+      <p>Across nearly every paired step, in-app messages convert better. Install Messenger (in-app) achieves a <span class="mc">19% goal rate</span>. The Fin + retrial in-app generated <span class="mc">36 goals</span> vs 14 for its email equivalent — contextual, in-product nudges work.</p>
+    </div>
+    <div class="finding-card negative">
+      <div class="finding-title">⚠️ Day 40 email has strong clicks but zero recorded goals</div>
+      <p>With a <span class="mc">4.4% CTR</span> and 2,100+ sends, the AI features reminder records <span class="mc">0 goals</span>. This is unusual enough to suggest a goal configuration issue — worth verifying before drawing conclusions about the content.</p>
+    </div>
+  </div>
+
+  <div class="footer">
+    Series 357602 · [CLM] Great Guidance Post-Conversion · Aug 2024 – Mar 2026
+  </div>
+</div>
+
+</body>
+</html>
